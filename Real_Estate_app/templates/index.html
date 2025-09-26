@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Real Estate Price Predictor</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #1e1e2f;
+      color: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 30px;
+      background-color: #2b2b3b;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 24px;
+      font-size: 1.8rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    input {
+      padding: 12px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    button {
+      padding: 12px;
+      margin-top: 12px;
+      background-color: #4caf50;
+      color: #fff;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #43a047;
+    }
+
+    .result {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 1.3rem;
+      color: #00ffc8;
+    }
+
+    footer {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        margin: 20px;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🏠 Real Estate Price Predictor</h1>
+    <form action="/predict" method="POST">
+      <input type="text" name="transaction_date" placeholder="📅 Transaction Date (e.g. 2013.25)" required>
+      <input type="text" name="house_age" placeholder="🏚 House Age in Years" required>
+      <input type="text" name="distance_to_mrt" placeholder="🚇 Distance to MRT (meters)" required>
+      <input type="number" name="num_convenience_stores" placeholder="🏪 No. of Convenience Stores" required>
+      <input type="text" name="latitude" placeholder="🌍 Latitude" required>
+      <input type="text" name="longitude" placeholder="🧭 Longitude" required>
+      <button type="submit">🔮 Predict Price</button>
+    </form>
+
+    <div class="result">
+      {% if prediction_text %}
+        <p>{{ prediction_text }}</p>
+      {% endif %}
+    </div>
+
+    <footer>
+      Real Estate Predictor © 2025 | Built by Jinx Wycman😌
+    </footer>
+  </div>
+</body>
+</html>
